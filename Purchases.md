@@ -6,7 +6,7 @@ The purchase API offers 2 major services - [Purchasing](http://docs.bamboovideo.
 
 # Purchasing
 The purchasing service allows end users to purchase content and finalize it using the Bamboo platform.
-Purchases can be done directly with Bamboo, or using 3rd party services, while using Bamboo only to store information about who purchased what.
+Purchases and payments can be done directly with Bamboo (using the supported payment gateways), or using 3rd party services, while using Bamboo only to store information about who purchased what.
 Purchases can also be assigned to end users manually by an administrator using the API directly.
 The purchase metadata will be stored and associated with the end user on Bamboo.
 
@@ -39,14 +39,16 @@ The request body should contain the purchase metadata. It should look something 
     }
 
 When finalizing a purchase done on Bamboo, the `info` field should contain all the necessary metadata needed for validating the purchase. Examples include the purchase ID assigned by the payment service that was used, and the receipt string. To ensure the privacy and protection of sensitive information stored on Bamboo, This field will never be returned in any API call, with the exception of content packages.
+If the payment was done via a 3rd party service, there is no need for the `info` field. Just make sure to use 2 (Bamboo) under the `service` field to indicate that the payment was not done with Bamboo.
+
+Upon purchase, if the purchase was made directly by the end user using Bamboo, Bamboo also performs a [validation process](http://docs.bamboovideo.apiary.io/#reference/purchases/validation/validate-purchase) to ensure that only valid purchases are assigned and stored.
+When using a 3rd party service, the validation service will always pass and the purchase will be stored immediately.
 
 The API response should indicate whether the purchase object was successfully assigned to the user. The response should look something like:
 
     {
       "result": true
     }
-
-When finalizing a purchase made by the 
 
 # Listing Existing Purchases
 The Bamboo API can be used to retrieve all of the purchases that are registered to an end user.
