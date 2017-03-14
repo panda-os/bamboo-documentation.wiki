@@ -5,9 +5,48 @@ The API calls related to purchases are explained in the [Bamboo API reference](h
 The purchase API offers 2 major services - [Purchasing](http://docs.bamboovideo.apiary.io/#reference/purchases/purchasing) and [Validating](http://docs.bamboovideo.apiary.io/#reference/purchases/validation) existing purchases.
 
 # Purchasing
-The purchasing service allows end users to purchase content using the Bamboo platform.
+The purchasing service allows end users to purchase content and finalize it using the Bamboo platform.
 Purchases can be done directly with Bamboo, or using 3rd party services, while using Bamboo only to store information about who purchased what.
 Purchases can also be assigned to end users manually by an administrator using the API directly.
+The purchase metadata will be stored and associated with the end user on Bamboo.
+
+### Prerequisites
+* To purchase using Bamboo, the end user must be [registered](http://docs.bamboovideo.apiary.io/#reference/users/users-collection/create-a-user) and [logged in to Bamboo](http://docs.bamboovideo.apiary.io/#reference/authentication/token/authenticate-user).
+* To assign purchases manually to an end user, we must be logged in as an administrator.
+
+### Usage
+If the end user does not exist on Bamboo, we must [create it](http://docs.bamboovideo.apiary.io/#reference/users/users-collection/create-a-user).
+After creation, we'll need to login using the end user's credentials, or an administrator user.
+Perform the [Add Purchase API request](http://docs.bamboovideo.apiary.io/#reference/purchases/purchasing/add-a-purchase)
+The request URL should look something like:
+
+`http://mywebsite.bamboo-video.com/api/user/newuser@email.com/purchase?format=json`
+
+If we are logged in as the end user, we can also use:
+
+`http://mywebsite.bamboo-video.com/api/user/0/purchase?format=json`
+
+The request body should contain the purchase metadata. It should look something like:
+
+    {
+      "type": 1, //the object type. 1 is a media entry.
+      "objectId": "<ENTRY_ID>", // the id of the purchased object.
+      "service": 2, //the service used for the purchase. 2 is Bamboo, also used for storing purchases made by 3rd party services.
+      "price": "<ENTRY_PRICE>", //the amount of money that was charged for the purchase. This value can be formatted with the currency symbol (i.e. $4.99). Bamboo will use USD by default of no currency symbol was provided.
+      "info": { //additional info about the purchase. Used to store sensitive information like the receipt hash string.
+        "<INFO_KEY>": "<INFO_VALUE>"
+      }
+    }
+
+When finalizing a purchase done on Bamboo, the `info` field should contain all the necessary metadata needed for validating the purchase. Examples include the purchase ID assigned by the payment service that was used, and the receipt string. To ensure the privacy and protection of sensitive information stored on Bamboo, This field will never be returned in any API call, with the exception of content packages.
+
+The API response should indicate whether the purchase object was successfully assigned to the user. The response should look something like:
+
+    {
+      "result": true
+    }
+
+When finalizing a purchase made by the 
 
 # Listing Existing Purchases
 The Bamboo API can be used to retrieve all of the purchases that are registered to an end user.
