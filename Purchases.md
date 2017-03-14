@@ -13,7 +13,7 @@ This is useful for when the user wishes to consume certain content.
 Before allowing the consumption of the content, we will want to check if the end user has access to it by having a valid purchase of that content.
 
 ## Prerequisites
-To validate a purchase, the user must be [logged in to Bamboo](http://docs.bamboovideo.apiary.io/#reference/authentication/token/authenticate-user).
+* To validate a purchase, the end user must be [logged in to Bamboo](http://docs.bamboovideo.apiary.io/#reference/authentication/token/authenticate-user).
 
 ## Usage
 Given an object ID (i.e. a media entry with the ID: 0_9jfo2eoo), Perform the [Validation API request](http://docs.bamboovideo.apiary.io/#reference/purchases/validation/validate-purchase) for the ID.
