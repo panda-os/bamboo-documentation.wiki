@@ -13,10 +13,10 @@ Purchases can also be assigned to end users manually by an administrator using t
 The Bamboo API can be used to retrieve all of the purchases that are registered to an end user.
 This is useful for presenting a list of available/purchased content to the end user.
 
-## Prerequisites
+### Prerequisites
 * To validate a purchase, the end user must be [logged in to Bamboo](http://docs.bamboovideo.apiary.io/#reference/authentication/token/authenticate-user).
 
-## Usage
+### Usage
 Perform the [Purchase List API request](http://docs.bamboovideo.apiary.io/#reference/purchases/purchasing/list-all-purchases).
 The request URL should look something like:
 
@@ -39,10 +39,10 @@ Purchase validation checks whether a user has a valid purchase for an object (or
 This is useful for when the user wishes to consume certain content.
 Before allowing the consumption of the content, we will want to check if the end user has access to it by having a valid purchase of that content.
 
-## Prerequisites
+### Prerequisites
 * To validate a purchase, the end user must be [logged in to Bamboo](http://docs.bamboovideo.apiary.io/#reference/authentication/token/authenticate-user).
 
-## Usage
+### Usage
 Given an object ID (i.e. a media entry with the ID: 0_9jfo2eoo), Perform the [Validation API request](http://docs.bamboovideo.apiary.io/#reference/purchases/validation/validate-purchase) for the ID.
 The request URL should look something like:
 
