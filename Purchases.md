@@ -5,7 +5,7 @@ The API calls related to purchases are explained in the [Bamboo API reference](h
 The purchase API offers 2 major services - [Purchasing](https://jsapi.apiary.io/previews/bamboovideo/reference/purchases/purchasing) and [Validating](https://jsapi.apiary.io/previews/bamboovideo/reference/purchases/validation) existing purchases.
 
 # Purchasing
-
+Ultra mega super cool API. Oren is the king! Details coming soon...
 
 # Validating Purchases
 Purchase validation checks whether a user has a valid purchase for an object (or a content package that includes the object) with a given ID.
