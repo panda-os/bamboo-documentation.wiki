@@ -1,8 +1,8 @@
 The Bamboo Video Platform supports creation and management of purchases, whether the purchases are made using the platform itself, or via a 3rd party service, while only using Bamboo for storing the purchase metadata.
 
-The API calls related to purchases are explained in the [Bamboo API reference](https://jsapi.apiary.io/previews/bamboovideo/#reference/purchases).
+The API calls related to purchases are explained in the [Bamboo API reference](http://docs.bamboovideo.apiary.io/#reference/purchases).
 
-The purchase API offers 2 major services - [Purchasing](https://jsapi.apiary.io/previews/bamboovideo/#reference/purchases/purchasing) and [Validating](https://jsapi.apiary.io/previews/bamboovideo/#reference/purchases/validation) existing purchases.
+The purchase API offers 2 major services - [Purchasing](https://docs.bamboovideo.apiary.io/#reference/purchases/purchasing) and [Validating](https://docs.bamboovideo.apiary.io/#reference/purchases/validation) existing purchases.
 
 # Purchasing
 Ultra mega super cool API. Oren is the king! Details coming soon...
