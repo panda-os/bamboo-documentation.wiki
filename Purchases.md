@@ -15,6 +15,7 @@ The purchase metadata will be stored and associated with the end user on Bamboo.
 * To assign purchases manually to an end user, we must be logged in as an administrator.
 
 ### Usage
+If you are an administrator assigning a purchase to a different end user, you must first try to [retrieve the end user](http://docs.bamboovideo.apiary.io/#reference/users/user/retrieve-a-user) to ensure it exists on Bamboo.
 If the end user does not exist on Bamboo, we must [create it](http://docs.bamboovideo.apiary.io/#reference/users/users-collection/create-a-user).
 After creation, we'll need to login using the end user's credentials, or an administrator user.
 Perform the [Add Purchase API request](http://docs.bamboovideo.apiary.io/#reference/purchases/purchasing/add-a-purchase)
