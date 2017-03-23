@@ -76,5 +76,6 @@ Attach the following `<script>` tag in your HTML:
         }
     </script>
 
+# Social Networks Inline Player Embed
 For embedding a player on social networks like Facebook or Twitter, please refer to [this tutorial on our blog](http://www.panda-os.com/blog/2015/10/embedding-kaltura-videos-social-networks/).
 
