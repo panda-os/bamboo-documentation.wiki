@@ -23,16 +23,17 @@ The Bamboo player needs to be provided with a JSON object with the following dat
       'height': <PLAYER_HEIGHT>,
       'width': <PLAYER_WIDTH>,
       'entryId': <ENTRY_ID>,
-      'uiconfid': <PLAYER_UICONF_ID>
+      'uiconfid': <PLAYER_UICONF_ID>,
+      'targetId': <PLAYER_UNIQUE_ID>
     }
 
 The embed URL for the player should look like this:
 
-    <BAMBOO_URL>/api/embed?id=<ENTRY_ID>&uiconf_id=<PLAYER_UICONF_ID>&type=<MEDIA_TYPE>&iid=<ACCOUNT_ID>
+    var <PLAYER_EMBED_URL> = <BAMBOO_URL>/api/embed2?id=<ENTRY_ID>&uiconf_id=<PLAYER_UICONF_ID>&type=<MEDIA_TYPE>&iid=<ACCOUNT_ID>
 
 The unique player ID should be:
 
-    'bamboo_player_' . uniqid();
+    var <PLAYER_UNIQUE_ID> = 'bamboo_player_' . uniqid();
 
 ## Usage
 Create a div to embed the player in:
