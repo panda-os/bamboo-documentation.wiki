@@ -18,7 +18,7 @@ The request URL should look like this:
 
 `http://demo.bamboo-video.com/api/token?format=json`
 
-The request payload should contain the data required to authenticate the user. It should look something like:
+The request body should contain the data required to authenticate the user. It should look something like:
 
     {
       "accountId": "54632dd76803fa81163fbc75",
@@ -40,13 +40,52 @@ The response should look something like:
       "token": "token=="
     }
 
-If the user authentication has failed, the response should have the response code 401 and the error message in the `X-Bamboo-Message` response header. The response data will just be an empty array:
+If the user authentication has failed, the response should have the response code `401` and the error message in the `X-Bamboo-Message` response header. The response data will just be an empty array:
 
     {
       "data": []
     }
 
 # Logging Out
+The authentication service offers the ability to log out and invalidate an existing user session. This is useful when switching between users, or when the end user is using a public computer.
 
-# Getting The Current User Session
+### Prerequisites
+* The user needs to have an active session on Bamboo.
 
+### Usage
+Perform the [Logout API request](http://docs.bamboovideo.apiary.io/#reference/authentication/token/logout-user).
+The request URL should look like this:
+
+`http://demo.bamboo-video.com/api/token?format=json`
+
+The request body should contain the ID of the user we wish to log out, or `0` for the current user:
+
+    {
+      "id": 0
+    }
+
+The response will be an empty JSON array.
+
+# Getting The Current User Session Token
+The authentication service offers the ability to track and manage the current user session. This is useful when the end user doesn't have access to the web browser's cookies and needs the token (i.e. to use Bamboo for logging in on a 3rd party service).
+
+### Prerequisites
+* The user needs to have an active session on Bamboo.
+
+### Usage
+Perform the [Session API request](http://docs.bamboovideo.apiary.io/#reference/authentication/session/session).
+The request URL should look like this:
+
+`http://demo.bamboo-video.com/api/session?format=json`
+
+The request body should contain the ID of the user we wish to log out, or `0` for the current user (`0` will be used as the default value when no value is provided):
+
+    {
+      "id": 0
+    }
+
+The response will contain the current session token if it exists.
+
+    {
+      "session": "<CURRENT_SESSION_TOKEN>"
+    }
