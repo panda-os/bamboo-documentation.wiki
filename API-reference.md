@@ -1,0 +1,1 @@
+Bamboo Cloud API reference: https://bamboocloud.docs.apiary.io/
